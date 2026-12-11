@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>OUR COUPLE TEST｜カップル検定</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#1DB7A6;
+  --teal-dk:#129486;
+  --teal-lt:#E5F8F5;
+  --bg:#F4F7F8;
+  --card:#FFFFFF;
+  --ink:#232B2E;
+  --sub:#66757A;
+  --line:#DCE5E8;
+  --sky:#38BDF8;
+  --pink:#F45B7A;
+  --amber:#F59E0B;
+  --green:#34C78A;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0; padding:0; min-height:100%;}
+body{
+  color:var(--ink);
+  font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(to right, rgba(29,183,166,0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29,183,166,0.06) 1px, transparent 1px);
+  background-size:24px 24px;
+  padding-bottom:calc(env(safe-area-inset-bottom,16px) + 32px);
+}
+.app{
+  max-width:480px;
+  margin:0 auto;
+  min-height:100vh;
+  background:#fff;
+  box-shadow:0 0 24px rgba(0,0,0,0.05);
+}
+
+/* 頭痛ーる風ティールヘッダー */
+.z-header{
+  background:var(--teal);
+  color:#fff;
+  padding:calc(env(safe-area-inset-top,8px) + 10px) 16px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.z-header-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.z-menu-icon{
+  font-size:18px;
+  font-weight:900;
+  opacity:0.95;
+}
+.z-title-main{
+  font-size:16px;
+  font-weight:900;
+  line-height:1.15;
+}
+.z-title-sub{
+  font-size:11px;
+  opacity:0.9;
+  font-weight:700;
+}
+.z-header-pill{
+  background:rgba(255,255,255,0.22);
+  border:1.5px solid rgba(255,255,255,0.55);
+  border-radius:999px;
+  padding:4px 10px;
+  font-size:11px;
+  font-weight:800;
+}
+
+/* サブ情報バー（頭痛ーるの日付・気圧バー風） */
+.z-subbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#fff;
+  border-bottom:2px solid var(--line);
+  padding:9px 14px;
+  font-size:12px;
+}
+.z-subbar-left{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:800;
+}
+.z-date{
+  font-size:11px;
+  color:var(--sub);
+}
+.z-turn-big{
+  font-size:16px;
+  font-weight:900;
+  color:var(--teal-dk);
+}
+.z-subbar-right{
+  display:flex;
+  gap:10px;
+  font-size:11px;
+  font-weight:800;
+  color:var(--sub);
+}
+.z-metric b{color:var(--ink);}
+
+/* メインステージ */
+.stage{
+  padding:16px 14px 28px;
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(to right, rgba(35,43,46,0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35,43,46,0.04) 1px, transparent 1px);
+  background-size:20px 20px;
+  min-height:calc(100vh - 104px);
+}
+
+.screen{display:none;}
+.screen.active{display:block; animation:fadeIn .22s ease;}
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(6px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* 頭痛ーる風カード */
+.z-card{
+  background:var(--card);
+  border:2px solid var(--line);
+  border-radius:16px;
+  padding:18px 16px;
+  box-shadow:0 3px 0 #E3ECEF;
+}
+
+/* キャラクターバナー（太線イラスト風） */
+.mascot-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:var(--teal-lt);
+  border:2px solid #9EE3DA;
+  border-radius:14px;
+  padding:10px 12px;
+  margin-bottom:16px;
+}
+.mascot-svg{
+  flex-shrink:0;
+  width:62px;
+  height:52px;
+}
+.mascot-talk{
+  font-size:12.5px;
+  font-weight:800;
+  line-height:1.5;
+  color:var(--ink);
+}
+
+.step-tag{
+  display:inline-block;
+  background:var(--teal);
+  color:#fff;
+  font-size:11.5px;
+  font-weight:900;
+  padding:3px 11px;
+  border-radius:6px;
+  margin-bottom:8px;
+}
+.step-tag.p2{background:#3B82F6;}
+.lead-title{
+  font-size:18px;
+  font-weight:900;
+  margin:0 0 6px;
+}
+.lead-desc{
+  font-size:12.5px;
+  color:var(--sub);
+  line-height:1.65;
+  margin:0 0 14px;
+}
+.input-label{
+  display:block;
+  font-size:12px;
+  font-weight:800;
+  color:var(--sub);
+  margin-bottom:5px;
+}
+.name-input{
+  width:100%;
+  border:2px solid #C5D4D9;
+  background:#FAFCFC;
+  border-radius:10px;
+  padding:12px 14px;
+  font-family:inherit;
+  font-size:15.5px;
+  font-weight:800;
+  color:var(--ink);
+  outline:none;
+}
+.name-input:focus{border-color:var(--teal);}
+.err-msg{
+  min-height:18px;
+  margin:5px 0 8px;
+  font-size:12px;
+  font-weight:800;
+  color:#E11D48;
+}
+
+.z-btn{
+  width:100%;
+  border:2px solid #1E292D;
+  cursor:pointer;
+  background:var(--teal);
+  color:#fff;
+  font-family:inherit;
+  font-weight:900;
+  font-size:15px;
+  padding:14px 18px;
+  border-radius:12px;
+  box-shadow:0 4px 0 #1E292D;
+  transition:transform .1s, box-shadow .1s;
+}
+.z-btn:active{
+  transform:translateY(3px);
+  box-shadow:0 1px 0 #1E292D;
+}
+.z-btn.p2{background:#3B82F6;}
+
+/* 質問画面（斜線ゾーン風ヘッダー） */
+.q-stripe-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:8px 12px;
+  border-radius:10px;
+  margin-bottom:12px;
+  border:1.5px solid #B7E4DF;
+  background:repeating-linear-gradient(
+    -45deg,
+    #E6F9F6,
+    #E6F9F6 8px,
+    #F3FCFA 8px,
+    #F3FCFA 16px
+  );
+}
+.q-stripe-head.p2{
+  border-color:#BFDBFE;
+  background:repeating-linear-gradient(
+    -45deg,
+    #EFF6FF,
+    #EFF6FF 8px,
+    #F8FAFF 8px,
+    #F8FAFF 16px
+  );
+}
+.q-who{font-size:12.5px; font-weight:900;}
+.q-num{font-size:13px; font-weight:900; color:var(--teal-dk);}
+.q-stripe-head.p2 .q-num{color:#2563EB;}
+
+.prog-bar{
+  height:8px;
+  background:#E6EEF0;
+  border-radius:999px;
+  overflow:hidden;
+  margin-bottom:16px;
+}
+.prog-fill{
+  height:100%;
+  width:20%;
+  background:var(--teal);
+  transition:width .25s ease;
+}
+.prog-fill.p2{background:#3B82F6;}
+
+.q-text{
+  font-size:19px;
+  font-weight:900;
+  margin:0 0 16px;
+  text-align:center;
+  line-height:1.45;
+}
+.opts-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.opt-btn{
+  border:2px solid #232B2E;
+  background:#fff;
+  border-radius:12px;
+  padding:16px 10px;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:800;
+  color:var(--ink);
+  cursor:pointer;
+  box-shadow:0 3px 0 #CBD8DC;
+  transition:transform .1s, background .12s;
+}
+.opt-btn:hover{background:var(--teal-lt);}
+.opt-btn.p2:hover{background:#EFF6FF;}
+.opt-btn:active{
+  transform:translateY(3px);
+  box-shadow:none;
+}
+
+/* 交代画面 */
+.handoff-box{
+  text-align:center;
+  padding:22px 16px;
+  border-radius:14px;
+  border:2px dashed var(--amber);
+  background:repeating-linear-gradient(
+    -45deg,
+    #FFFBEB,
+    #FFFBEB 10px,
+    #FFFDF5 10px,
+    #FFFDF5 20px
+  );
+  margin-bottom:16px;
+}
+.handoff-emo{font-size:44px; margin-bottom:6px;}
+.handoff-pill{
+  display:inline-block;
+  background:var(--amber);
+  color:#fff;
+  font-size:11.5px;
+  font-weight:900;
+  padding:3px 12px;
+  border-radius:999px;
+  margin-bottom:8px;
+}
+
+/* 認定証＋頭痛ーる風シンクロ波形グラフ */
+.certificate{
+  background:#fff;
+  border:3px solid #232B2E;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 5px 0 #CBD8DC;
+  margin-bottom:14px;
+}
+.cert-top-bar{
+  background:var(--teal);
+  color:#fff;
+  padding:10px 14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:2px solid #232B2E;
+}
+.cert-top-title{font-size:14px; font-weight:900;}
+.cert-top-date{font-size:11px; font-weight:800; opacity:0.95;}
+
+.cert-body{padding:14px;}
+.couple-banner{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:var(--bg);
+  border:1.5px solid var(--line);
+  border-radius:10px;
+  padding:7px 10px;
+  font-size:14px;
+  font-weight:900;
+  margin-bottom:12px;
+}
+
+.alert-hero{
+  border:2px solid #232B2E;
+  border-radius:14px;
+  padding:14px 12px;
+  text-align:center;
+  margin-bottom:14px;
+}
+.alert-hero.lv-high{
+  background:repeating-linear-gradient(-45deg, #E8FAF4, #E8FAF4 10px, #F4FDF9 10px, #F4FDF9 20px);
+}
+.alert-hero.lv-mid{
+  background:repeating-linear-gradient(-45deg, #FFF7E6, #FFF7E6 10px, #FFFBF2 10px, #FFFBF2 20px);
+}
+.alert-hero.lv-low{
+  background:repeating-linear-gradient(-45deg, #FFEBEF, #FFEBEF 10px, #FFF5F7 10px, #FFF5F7 20px);
+}
+.tier-emoji{font-size:40px; line-height:1.1; margin-bottom:4px;}
+.tier-name{font-size:22px; font-weight:900; margin:0 0 6px;}
+.score-pill{
+  display:inline-block;
+  background:#232B2E;
+  color:#fff;
+  font-size:12.5px;
+  font-weight:900;
+  padding:3px 12px;
+  border-radius:999px;
+}
+.tier-msg{
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--sub);
+  margin:8px 0 0;
+  line-height:1.55;
+}
+
+/* 頭痛ーる風グラフボックス */
+.graph-box{
+  border:2px solid var(--line);
+  border-radius:12px;
+  padding:10px 10px 8px;
+  margin-bottom:14px;
+  background:#FAFCFD;
+}
+.graph-label{
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  font-weight:900;
+  color:var(--sub);
+  margin-bottom:6px;
+}
+.graph-svg{
+  width:100%;
+  height:auto;
+  display:block;
+}
+
+/* 質問ごとの一致・不一致 */
+.bd-title{
+  font-size:12px;
+  font-weight:900;
+  color:var(--sub);
+  margin:0 0 8px;
+}
+.bd-list{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.bd-row{
+  border:1.5px solid var(--line);
+  border-radius:10px;
+  padding:8px 10px;
+  background:#fff;
+}
+.bd-row.match{
+  border-color:#8FE3C4;
+  background:#F5FDF9;
+}
+.bd-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:6px;
+  margin-bottom:4px;
+}
+.bd-q{font-size:12px; font-weight:800;}
+.bd-tag{
+  font-size:10.5px;
+  font-weight:900;
+  padding:2px 8px;
+  border-radius:999px;
+  flex-shrink:0;
+}
+.bd-tag.ok{background:#D1FAE5; color:#065F46;}
+.bd-tag.ng{background:#FFE4E6; color:#BE123C;}
+.bd-ans{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  font-size:11.5px;
+  font-weight:700;
+}
+.bd-cell{
+  background:var(--bg);
+  border-radius:6px;
+  padding:4px 7px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.bd-who{font-size:10px; color:var(--sub); display:block;}
+
+.cert-foot{
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1.5px dashed var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:11px;
+  font-weight:800;
+  color:var(--sub);
+}
+.seal{
+  border:2px solid var(--pink);
+  color:var(--pink);
+  border-radius:999px;
+  padding:2px 10px;
+  font-size:10.5px;
+  font-weight:900;
+  transform:rotate(-5deg);
+}
+
+.actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:10px;
+}
+.sec-btn{
+  border:2px solid #232B2E;
+  background:#fff;
+  color:var(--ink);
+  font-family:inherit;
+  font-size:13px;
+  font-weight:900;
+  padding:11px 10px;
+  border-radius:10px;
+  cursor:pointer;
+  box-shadow:0 3px 0 #CBD8DC;
+}
+.sec-btn:active{transform:translateY(2px); box-shadow:none;}
+.retry-btn{
+  width:100%;
+  border:none;
+  background:transparent;
+  color:var(--teal-dk);
+  font-family:inherit;
+  font-size:13.5px;
+  font-weight:900;
+  padding:10px;
+  cursor:pointer;
+  text-decoration:underline;
+}
+
+@media print{
+  body{background:#fff !important;}
+  .app{box-shadow:none; max-width:100%;}
+  .z-header, .z-subbar, .no-print{display:none !important;}
+  .stage{background:#fff !important; padding:0;}
+  .certificate{box-shadow:none; break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- 頭痛ーる風ティールヘッダー -->
+  <header class="z-header">
+    <div class="z-header-left">
+      <span class="z-menu-icon">≡</span>
+      <div>
+        <div class="z-title-main">カップル検定</div>
+        <div class="z-title-sub">OUR COUPLE TEST</div>
+      </div>
+    </div>
+    <span class="z-header-pill">全5問・4択</span>
+  </header>
+
+  <!-- 頭痛ーる風サブ情報バー -->
+  <div class="z-subbar">
+    <div class="z-subbar-left">
+      <span class="z-date" id="todayLabel">2026/12/11</span>
+      <span class="z-turn-big" id="turnStatus">1人目 準備中</span>
+    </div>
+    <div class="z-subbar-right">
+      <span class="z-metric">進行 <b id="topProgText">0/5</b></span>
+      <span class="z-metric">形式 <b>非公開交代</b></span>
+    </div>
+  </div>
+
+  <main class="stage">
+    <!-- 1人目：名前入力 -->
+    <section class="z-card screen active" id="screenP1Setup">
+      <div class="mascot-row">
+        <svg class="mascot-svg" viewBox="0 0 120 100" aria-hidden="true">
+          <circle cx="38" cy="56" r="24" fill="#FFFFFF" stroke="#232B2E" stroke-width="4"/>
+          <polygon points="20,38 26,20 38,34" fill="#FFFFFF" stroke="#232B2E" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="56,38 50,20 38,34" fill="#FFFFFF" stroke="#232B2E" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="31" cy="54" r="3" fill="#232B2E"/>
+          <circle cx="45" cy="54" r="3" fill="#232B2E"/>
+          <path d="M33 63 Q38 68 43 63" fill="none" stroke="#232B2E" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="82" cy="56" r="24" fill="#FFE8A3" stroke="#232B2E" stroke-width="4"/>
+          <polygon points="64,38 70,20 82,34" fill="#FFE8A3" stroke="#232B2E" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="100,38 94,20 82,34" fill="#FFE8A3" stroke="#232B2E" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="75" cy="54" r="3" fill="#232B2E"/>
+          <circle cx="89" cy="54" r="3" fill="#232B2E"/>
+          <path d="M77 63 Q82 68 87 63" fill="none" stroke="#232B2E" stroke-width="3" stroke-linecap="round"/>
+          <path d="M56 26 C56 20 64 20 64 26 C64 31 60 35 60 35 C60 35 56 31 56 26 Z" fill="#F45B7A" stroke="#232B2E" stroke-width="3"/>
+        </svg>
+        <div class="mascot-talk">ふたりの「相性グラフ」を観測するよ！まずは1人目の名前を入れてね。</div>
+      </div>
+
+      <span class="step-tag">STEP 1｜1人目のターン</span>
+      <h2 class="lead-title">1人目のお名前を入力</h2>
+      <p class="lead-desc">5問に答えたら、2人目に答えが見えない状態でバトンタッチします。</p>
+
+      <label class="input-label" for="p1NameInput">1人目のニックネーム</label>
+      <input class="name-input" id="p1NameInput" type="text" maxlength="14" placeholder="例：ゆうな">
+      <div class="err-msg" id="p1Err"></div>
+      <button class="z-btn" id="startP1Btn" type="button">1人目の質問をはじめる →</button>
+    </section>
+
+    <!-- 質問画面 -->
+    <section class="z-card screen" id="screenQuiz">
+      <div class="q-stripe-head" id="qStripeHead">
+        <span class="q-who" id="quizPlayerBadge">👤 1人目</span>
+        <span class="q-num" id="quizNum">Q1 / 5</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="quizProg"></div></div>
+      <h2 class="q-text" id="quizQuestion"></h2>
+      <div class="opts-grid" id="quizOpts"></div>
+    </section>
+
+    <!-- 交代画面（1人目の回答を隠す） -->
+    <section class="z-card screen" id="screenHandoff">
+      <div class="handoff-box">
+        <div class="handoff-emo">🙈🔐</div>
+        <span class="handoff-pill">回答ロック完了・非表示</span>
+        <h2 class="lead-title" style="margin-bottom:4px;">2人目にスマホを渡してね</h2>
+        <p class="lead-desc" style="margin:0;"><strong id="p1Echo">1人目</strong>さんの回答は隠しました。同じ5問に答えてもらいます。</p>
+      </div>
+      <label class="input-label" for="p2NameInput">2人目のニックネーム</label>
+      <input class="name-input" id="p2NameInput" type="text" maxlength="14" placeholder="例：りく">
+      <div class="err-msg" id="p2Err"></div>
+      <button class="z-btn p2" id="startP2Btn" type="button">2人目の質問をはじめる →</button>
+    </section>
+
+    <!-- 認定証結果画面 -->
+    <section class="screen" id="screenResult">
+      <div class="certificate" id="certificateCard">
+        <div class="cert-top-bar">
+          <span class="cert-top-title">📜 カップル検定 認定証</span>
+          <span class="cert-top-date" id="certDate">2026.12.11</span>
+        </div>
+        <div class="cert-body">
+          <div class="couple-banner">
+            <span id="resP1">1人目</span>
+            <span>💞</span>
+            <span id="resP2">2人目</span>
+          </div>
+
+          <div class="alert-hero lv-high" id="alertHero">
+            <div class="tier-emoji" id="resEmoji">💖</div>
+            <h3 class="tier-name" id="resTier">認定カップル</h3>
+            <span class="score-pill" id="resScore">5 / 5 問一致</span>
+            <p class="tier-msg" id="resComment"></p>
+          </div>
+
+          <!-- 頭痛ーる風 5問シンクロ波形グラフ -->
+          <div class="graph-box">
+            <div class="graph-label">
+              <span>📈 ふたりのシンクロ波形（Q1〜Q5）</span>
+              <span id="graphSummary">一致 5問</span>
+            </div>
+            <svg class="graph-svg" id="syncGraph" viewBox="0 0 360 110" aria-label="5問の一致波形グラフ"></svg>
+          </div>
+
+          <div class="bd-title">📝 質問ごとの回答チェック</div>
+          <div class="bd-list" id="breakdownList"></div>
+
+          <div class="cert-foot">
+            <span>OUR COUPLE TEST 観測記録</span>
+            <span class="seal" id="certSeal">完全一致</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions no-print">
+        <button class="sec-btn" id="saveImgBtn" type="button">🖼️ 画像で保存</button>
+        <button class="sec-btn" id="printBtn" type="button">🖨️ 印刷 / PDF保存</button>
+      </div>
+      <button class="retry-btn no-print" id="restartBtn" type="button">🔄 もう一回テストする</button>
+    </section>
+  </main>
+</div>
+
+<script>
+const QUESTIONS = [
+  {q:"好きな色は？", opts:["赤","青","緑","黄色"]},
+  {q:"好きな食べ物は？", opts:["寿司","ラーメン","焼肉","スイーツ"]},
+  {q:"好きな季節は？", opts:["春","夏","秋","冬"]},
+  {q:"理想の休日は？", opts:["家でのんびり","小旅行","グルメ","遊び"]},
+  {q:"好きなデート時間は？", opts:["朝","昼","夕方","夜"]}
+];
+
+const TIERS = {
+  5:{emoji:"💖", title:"認定カップル", seal:"完全一致", lv:"lv-high", msg:"全問一致！好みがぴったり重なる理想のふたりです。"},
+  4:{emoji:"💗", title:"非公認カップル", seal:"あと一歩", lv:"lv-high", msg:"かなり相性バツグン！あと1問で文句なしの公式認定です。"},
+  3:{emoji:"🌱", title:"カップル候補生", seal:"成長中", lv:"lv-mid", msg:"ちょうど良いバランス。これからお互いの好みをさらに知っていけそう！"},
+  2:{emoji:"🤝", title:"他人", seal:"要観察", lv:"lv-mid", msg:"今はまだ平行線かも？まずは好きな食べ物から合わせてみよう。"},
+  1:{emoji:"🫣", title:"他人以下", seal:"警戒", lv:"lv-low", msg:"驚くほど好みがバラバラ！逆に新鮮な発見があるかもしれません。"},
+  0:{emoji:"🏃💨", title:"すぐ逃げる", seal:"警報発令", lv:"lv-low", msg:"一致数ゼロ！一周まわって奇跡レベルのすれ違いです。"}
+};
+
+let p1Name = "";
+let p2Name = "";
+let p1Answers = [];
+let p2Answers = [];
+let activePlayer = 1;
+let qIndex = 0;
+
+(function initDate(){
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth()+1).padStart(2,'0');
+  const d = String(now.getDate()).padStart(2,'0');
+  document.getElementById('todayLabel').textContent = y + "/" + m + "/" + d;
+})();
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(el=>el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function renderQuestion(){
+  const item = QUESTIONS[qIndex];
+  const isP2 = activePlayer === 2;
+  document.getElementById('turnStatus').textContent = (isP2 ? "2人目 回答中" : "1人目 回答中");
+  document.getElementById('topProgText').textContent = (qIndex + 1) + "/5";
+
+  const stripe = document.getElementById('qStripeHead');
+  stripe.className = "q-stripe-head" + (isP2 ? " p2" : "");
+
+  document.getElementById('quizPlayerBadge').textContent = (isP2 ? "👤 2人目：" + p2Name : "👤 1人目：" + p1Name);
+  document.getElementById('quizNum').textContent = "Q" + (qIndex + 1) + " / " + QUESTIONS.length;
+
+  const prog = document.getElementById('quizProg');
+  prog.style.width = ((qIndex + 1) / QUESTIONS.length * 100) + "%";
+  prog.className = "prog-fill" + (isP2 ? " p2" : "");
+
+  document.getElementById('quizQuestion').textContent = item.q;
+  const optsEl = document.getElementById('quizOpts');
+  optsEl.innerHTML = "";
+  item.opts.forEach(opt=>{
+    const btn = document.createElement('button');
+    btn.type = "button";
+    btn.className = "opt-btn" + (isP2 ? " p2" : "");
+    btn.textContent = opt;
+    btn.addEventListener('click', ()=>selectAnswer(opt));
+    optsEl.appendChild(btn);
+  });
+}
+
+function selectAnswer(choice){
+  if(activePlayer === 1){
+    p1Answers.push(choice);
+  }else{
+    p2Answers.push(choice);
+  }
+  qIndex++;
+  if(qIndex < QUESTIONS.length){
+    renderQuestion();
+  }else if(activePlayer === 1){
+    document.getElementById('quizOpts').innerHTML = "";
+    document.getElementById('quizQuestion').textContent = "";
+    document.getElementById('p1Echo').textContent = p1Name;
+    document.getElementById('p2NameInput').value = "";
+    document.getElementById('p2Err').textContent = "";
+    document.getElementById('turnStatus').textContent = "交代待ち";
+    document.getElementById('topProgText').textContent = "5/5";
+    showScreen('screenHandoff');
+  }else{
+    showResult();
+  }
+}
+
+function renderSyncGraph(matchFlags){
+  const svg = document.getElementById('syncGraph');
+  const cols = matchFlags.map((ok, i)=>{
+    const x = 10 + i * 70;
+    const fill = ok ? '#E0F7EF' : '#FFE8EE';
+    const tagColor = ok ? '#059669' : '#E11D48';
+    const tagText = ok ? '一致' : 'ズレ';
+    return '<rect x="' + x + '" y="8" width="60" height="74" rx="8" fill="' + fill + '" stroke="#DCE5E8" stroke-width="1"/>' +
+           '<text x="' + (x+30) + '" y="24" text-anchor="middle" font-size="10" font-weight="800" fill="#66757A">Q' + (i+1) + '</text>' +
+           '<text x="' + (x+30) + '" y="98" text-anchor="middle" font-size="10.5" font-weight="900" fill="' + tagColor + '">' + tagText + '</text>';
+  }).join('');
+
+  const pts = matchFlags.map((ok, i)=>{
+    const cx = 40 + i * 70;
+    const cy = ok ? 38 : 68;
+    return [cx, cy, ok];
+  });
+  const poly = pts.map(p=>p[0] + ',' + p[1]).join(' ');
+  const dots = pts.map(p=>
+    '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="' + (p[2] ? '#1DB7A6' : '#F45B7A') + '" stroke="#FFFFFF" stroke-width="2.5"/>'
+  ).join('');
+
+  svg.innerHTML = cols +
+    '<polyline fill="none" stroke="#0EA5E9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="' + poly + '"/>' +
+    dots;
+}
+
+function showResult(){
+  let matches = 0;
+  const matchFlags = [];
+  const listEl = document.getElementById('breakdownList');
+  listEl.innerHTML = "";
+
+  QUESTIONS.forEach((item, idx)=>{
+    const a1 = p1Answers[idx];
+    const a2 = p2Answers[idx];
+    const isMatch = (a1 === a2);
+    matchFlags.push(isMatch);
+    if(isMatch) matches++;
+
+    const row = document.createElement('div');
+    row.className = "bd-row" + (isMatch ? " match" : "");
+    row.innerHTML =
+      '<div class="bd-top">' +
+        '<span class="bd-q">Q' + (idx+1) + '. ' + item.q + '</span>' +
+        '<span class="bd-tag ' + (isMatch ? 'ok' : 'ng') + '">' + (isMatch ? '一致 ♥' : '不一致') + '</span>' +
+      '</div>' +
+      '<div class="bd-ans">' +
+        '<div class="bd-cell"><span class="bd-who">' + escapeHtml(p1Name) + '</span>' + escapeHtml(a1) + '</div>' +
+        '<div class="bd-cell"><span class="bd-who">' + escapeHtml(p2Name) + '</span>' + escapeHtml(a2) + '</div>' +
+      '</div>';
+    listEl.appendChild(row);
+  });
+
+  const tier = TIERS[matches];
+  document.getElementById('turnStatus').textContent = "観測完了";
+  document.getElementById('topProgText').textContent = matches + "/5一致";
+  document.getElementById('resP1').textContent = p1Name;
+  document.getElementById('resP2').textContent = p2Name;
+  document.getElementById('resEmoji').textContent = tier.emoji;
+  document.getElementById('resTier').textContent = tier.title;
+  document.getElementById('resScore').textContent = matches + " / 5 問一致";
+  document.getElementById('resComment').textContent = tier.msg;
+  document.getElementById('certSeal').textContent = tier.seal;
+  document.getElementById('graphSummary').textContent = "一致 " + matches + "問";
+  document.getElementById('alertHero').className = "alert-hero " + tier.lv;
+
+  renderSyncGraph(matchFlags);
+
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth()+1).padStart(2,'0');
+  const d = String(now.getDate()).padStart(2,'0');
+  document.getElementById('certDate').textContent = y + "." + m + "." + d;
+
+  showScreen('screenResult');
+}
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, s=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[s]));
+}
+
+document.getElementById('startP1Btn').addEventListener('click', ()=>{
+  const val = document.getElementById('p1NameInput').value.trim();
+  if(!val){
+    document.getElementById('p1Err').textContent = "1人目の名前を入力してね！";
+    return;
+  }
+  p1Name = val;
+  p1Answers = [];
+  p2Answers = [];
+  activePlayer = 1;
+  qIndex = 0;
+  document.getElementById('p1Err').textContent = "";
+  showScreen('screenQuiz');
+  renderQuestion();
+});
+
+document.getElementById('startP2Btn').addEventListener('click', ()=>{
+  const val = document.getElementById('p2NameInput').value.trim();
+  if(!val){
+    document.getElementById('p2Err').textContent = "2人目の名前を入力してね！";
+    return;
+  }
+  p2Name = val;
+  p2Answers = [];
+  activePlayer = 2;
+  qIndex = 0;
+  document.getElementById('p2Err').textContent = "";
+  showScreen('screenQuiz');
+  renderQuestion();
+});
+
+document.getElementById('printBtn').addEventListener('click', ()=>{
+  window.print();
+});
+
+document.getElementById('saveImgBtn').addEventListener('click', ()=>{
+  let matches = 0;
+  QUESTIONS.forEach((_, i)=>{ if(p1Answers[i] === p2Answers[i]) matches++; });
+  const tier = TIERS[matches];
+
+  const c = document.createElement('canvas');
+  c.width = 900;
+  c.height = 1180;
+  const ctx = c.getContext('2d');
+
+  ctx.fillStyle = '#F4F7F8';
+  ctx.fillRect(0, 0, c.width, c.height);
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.strokeStyle = '#232B2E';
+  ctx.lineWidth = 6;
+  roundRect(ctx, 36, 36, 828, 1108, 28, true, true);
+
+  // ティール上帯
+  ctx.fillStyle = '#1DB7A6';
+  roundRect(ctx, 36, 36, 828, 86, 26, true, false);
+  ctx.fillRect(36, 90, 828, 32);
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = 'bold 30px sans-serif';
+  ctx.fillText('📜 カップル検定 認定証', 70, 92);
+  ctx.textAlign = 'right';
+  ctx.font = 'bold 22px sans-serif';
+  ctx.fillText(document.getElementById('certDate').textContent, 830, 90);
+
+  // 2人の名前
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#F4F7F8';
+  ctx.strokeStyle = '#DCE5E8';
+  ctx.lineWidth = 2;
+  roundRect(ctx, 150, 152, 600, 56, 16, true, true);
+  ctx.fillStyle = '#232B2E';
+  ctx.font = 'bold 26px sans-serif';
+  ctx.fillText(p1Name + '  💞  ' + p2Name, 450, 189);
+
+  // 認定ボックス
+  ctx.fillStyle = matches >= 4 ? '#E8FAF4' : (matches >= 2 ? '#FFF7E6' : '#FFEBEF');
+  ctx.strokeStyle = '#232B2E';
+  ctx.lineWidth = 4;
+  roundRect(ctx, 84, 232, 732, 220, 22, true, true);
+
+  ctx.font = '58px sans-serif';
+  ctx.fillText(tier.emoji, 450, 308);
+  ctx.fillStyle = '#232B2E';
+  ctx.font = 'bold 42px sans-serif';
+  ctx.fillText(tier.title, 450, 368);
+  ctx.fillStyle = '#129486';
+  ctx.font = 'bold 25px sans-serif';
+  ctx.fillText(matches + ' / 5 問一致  [' + tier.seal + ']', 450, 418);
+
+  // 5問明細
+  ctx.textAlign = 'left';
+  QUESTIONS.forEach((item, idx)=>{
+    const y = 490 + idx * 110;
+    const ok = p1Answers[idx] === p2Answers[idx];
+    ctx.fillStyle = ok ? '#F5FDF9' : '#FFFFFF';
+    ctx.strokeStyle = ok ? '#8FE3C4' : '#DCE5E8';
+    ctx.lineWidth = 2.5;
+    roundRect(ctx, 84, y, 732, 92, 14, true, true);
+
+    ctx.fillStyle = '#232B2E';
+    ctx.font = 'bold 21px sans-serif';
+    ctx.fillText('Q' + (idx+1) + '. ' + item.q, 108, y + 34);
+
+    ctx.fillStyle = ok ? '#059669' : '#E11D48';
+    ctx.textAlign = 'right';
+    ctx.fillText(ok ? '一致 ♥' : '不一致', 792, y + 34);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#66757A';
+    ctx.font = '20px sans-serif';
+    ctx.fillText(p1Name + '：' + p1Answers[idx] + '   /   ' + p2Name + '：' + p2Answers[idx], 108, y + 70);
+  });
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#66757A';
+  ctx.font = 'bold 19px sans-serif';
+  ctx.fillText('OUR COUPLE TEST — 観測記録', 450, 1095);
+
+  const link = document.createElement('a');
+  link.download = 'couple_test_certificate.png';
+  link.href = c.toDataURL('image/png');
+  link.click();
+});
+
+function roundRect(ctx, x, y, w, h, r, fill, stroke){
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.arcTo(x+w, y, x+w, y+h, r);
+  ctx.arcTo(x+w, y+h, x, y+h, r);
+  ctx.arcTo(x, y+h, x, y, r);
+  ctx.arcTo(x, y, x+w, y, r);
+  ctx.closePath();
+  if(fill) ctx.fill();
+  if(stroke) ctx.stroke();
+}
+
+document.getElementById('restartBtn').addEventListener('click', ()=>{
+  p1Name = ""; p2Name = "";
+  p1Answers = []; p2Answers = [];
+  activePlayer = 1; qIndex = 0;
+  document.getElementById('p1NameInput').value = "";
+  document.getElementById('p2NameInput').value = "";
+  document.getElementById('turnStatus').textContent = "1人目 準備中";
+  document.getElementById('topProgText').textContent = "0/5";
+  showScreen('screenP1Setup');
+});
+</script>
+</body>
+</html>
